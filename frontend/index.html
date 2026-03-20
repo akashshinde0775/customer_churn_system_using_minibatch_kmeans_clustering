@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Churn Analysis & Prediction</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">📊 Customer Churn Analytics</h1>
+            <ul class="nav-menu">
+                <li><a href="#churn-insights" class="nav-link active" onclick="showPage('churn-insights')">Churn
+                        Insights</a></li>
+                <li><a href="#inference-testing" class="nav-link" onclick="showPage('inference-testing')">Inference
+                        Testing</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="main-container">
+
+        <!-- PAGE 1: CHURN INSIGHTS -->
+        <div id="churn-insights" class="page active">
+            <h2 class="page-title">📈 Churn Insights Dashboard</h2>
+
+            <!-- Model Registry Section -->
+            <section class="section">
+                <h3>Model Registry Information</h3>
+                <div id="model-registry-card" class="card card-registry">
+                    <div class="loading">Loading model information...</div>
+                </div>
+            </section>
+
+            <!-- Evaluation Metrics Section -->
+            <section class="section">
+                <h3>Evaluation Metrics</h3>
+                <div id="evaluation-metrics" class="metrics-grid">
+                    <div class="metric-card">
+                        <h4>Total Customers</h4>
+                        <p id="total-customers" class="metric-value">-</p>
+                    </div>
+                    <div class="metric-card">
+                        <h4>Stable Customers</h4>
+                        <p id="stable-customers" class="metric-value">-</p>
+                    </div>
+                    <div class="metric-card">
+                        <h4>At-Risk Customers</h4>
+                        <p id="at-risk-customers" class="metric-value">-</p>
+                    </div>
+                    <div class="metric-card">
+                        <h4>High-Risk Customers</h4>
+                        <p id="high-risk-customers" class="metric-value">-</p>
+                    </div>
+                    <div class="metric-card">
+                        <h4>Silhouette Score</h4>
+                        <p id="silhouette-score" class="metric-value">-</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Charts Section -->
+            <section class="section">
+                <h3>Visual Insights</h3>
+                <div class="charts-grid">
+                    <!-- Risk Category Pie Chart -->
+                    <div class="chart-container">
+                        <h4>Risk Category Distribution</h4>
+                        <canvas id="riskCategoryChart"></canvas>
+                    </div>
+
+                    <!-- Customer Distribution Bar Chart -->
+                    <div class="chart-container">
+                        <h4>Customer Distribution by Risk</h4>
+                        <canvas id="customerDistributionChart"></canvas>
+                    </div>
+
+                    <!-- Performance Trend Scatter Plot -->
+                    <div class="chart-container full-width">
+                        <h4>Model Performance Metrics</h4>
+                        <canvas id="performanceTrendChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Refresh Button -->
+            <div class="action-buttons">
+                <button class="btn btn-primary" onclick="refreshDashboard()">🔄 Refresh Dashboard</button>
+            </div>
+        </div>
+
+        <!-- PAGE 2: INFERENCE TESTING -->
+        <div id="inference-testing" class="page">
+            <h2 class="page-title">🔮 Inference Testing</h2>
+
+            <section class="section">
+                <h3>Customer Churn Prediction</h3>
+                <div class="inference-container">
+                    <div class="form-container">
+                        <h4>Customer Features</h4>
+                        <form id="prediction-form">
+                            <!-- Model Selection -->
+                            <div class="form-group">
+                                <label for="model-select">Select Model:</label>
+                                <select id="model-select" name="model-select" required>
+                                    <option value="">Loading models...</option>
+                                </select>
+                            </div>
+
+                            <!-- Customer Features -->
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="AccountWeeks">Account Weeks:</label>
+                                    <input type="number" id="AccountWeeks" name="AccountWeeks" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="ContractRenewal">Contract Renewal:</label>
+                                    <select id="ContractRenewal" name="ContractRenewal" required>
+                                        <option value="0">No</option>
+                                        <option value="1">Yes</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="DataPlan">Data Plan:</label>
+                                    <select id="DataPlan" name="DataPlan" required>
+                                        <option value="0">No</option>
+                                        <option value="1">Yes</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="DataUsage">Data Usage (MB):</label>
+                                    <input type="number" id="DataUsage" name="DataUsage" step="0.1" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="CustServCalls">Customer Service Calls:</label>
+                                    <input type="number" id="CustServCalls" name="CustServCalls" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="DayMins">Day Minutes:</label>
+                                    <input type="number" id="DayMins" name="DayMins" step="0.1" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="DayCalls">Day Calls:</label>
+                                    <input type="number" id="DayCalls" name="DayCalls" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="MonthlyCharge">Monthly Charge ($):</label>
+                                    <input type="number" id="MonthlyCharge" name="MonthlyCharge" step="0.01" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="OverageFee">Overage Fee ($):</label>
+                                    <input type="number" id="OverageFee" name="OverageFee" step="0.01" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="RoamMins">Roam Minutes:</label>
+                                    <input type="number" id="RoamMins" name="RoamMins" step="0.1" required>
+                                </div>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <button type="submit" class="btn btn-primary full-width">🚀 Predict Churn Risk</button>
+                        </form>
+                    </div>
+
+                    <!-- Prediction Results -->
+                    <div class="results-container" id="results-container" style="display: none;">
+                        <h4>Prediction Results</h4>
+                        <div id="prediction-result" class="result-card">
+                            <div class="result-row">
+                                <span>Risk Score:</span>
+                                <span id="result-risk-score" class="result-value">-</span>
+                            </div>
+                            <div class="result-row">
+                                <span>Risk Category:</span>
+                                <span id="result-risk-category" class="result-value">-</span>
+                            </div>
+                            <div class="result-row">
+                                <span>Cluster Assignment:</span>
+                                <span id="result-cluster" class="result-value">-</span>
+                            </div>
+                        </div>
+
+                        <!-- Suggestions -->
+                        <div id="suggestions-container">
+                            <h4>Recommendations</h4>
+                            <div id="suggestions" class="suggestions-box"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Scripts -->
+        <script src="js/app.js"></script>
+        <script src="js/inference.js"></script>
+</body>
+
+</html>
